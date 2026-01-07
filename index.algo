@@ -1,0 +1,43 @@
+ALGORITHM index
+VAR
+    number_of_vowels, number_of_words, number_of_chars : INTEGER
+    sentence : STRING
+    i : INTEGER
+    ch : CHAR
+BEGIN
+    Read(sentence)
+
+    // Remove the period at the end
+    IF sentence[LENGTH(sentence)] = '.' THEN
+        sentence := sentence[1 TO LENGTH(sentence)-1]
+    END_IF
+
+    number_of_chars := 0
+    number_of_words := 0
+    number_of_vowels := 0
+
+    FOR i := 1 TO LENGTH(sentence) DO
+        ch := sentence[i]
+        number_of_chars := number_of_chars + 1
+
+        IF ch = ' ' THEN
+            number_of_words := number_of_words + 1
+        END_IF
+
+        IF ch IN ('a','e','i','o','u','A','E','I','O','U') THEN
+            number_of_vowels := number_of_vowels + 1
+        END_IF
+    END_FOR
+
+    // Add 1 for the last word (after last space)
+    IF LENGTH(sentence) > 0 THEN
+        number_of_words := number_of_words + 1
+    END_IF
+
+    Write("Characters: ")
+    Write(number_of_chars)
+    Write("Words: ")
+    Write(number_of_words)
+    Write("Vowels: ")
+    Write(number_of_vowels)
+END
